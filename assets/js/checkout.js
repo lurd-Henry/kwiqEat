@@ -323,17 +323,17 @@ checkoutForm?.addEventListener(
                 TOKEN_KEY
             );
 
-        if (!token) {
+        /*if (!token) {
 
             alert(
                 "Please log in before placing your order."
             );
 
             window.location.href =
-                "login.html";
+                "account.html";
 
             return;
-        }
+        }*/
 
 
         // ---------------------------------
