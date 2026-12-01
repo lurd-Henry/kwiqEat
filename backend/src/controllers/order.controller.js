@@ -12,19 +12,27 @@ exports.createOrder = async (req, res) => {
 
     try {
 
-        const {
+       const {
+    delivery_name,
+    delivery_phone,
+    delivery_address,
+    delivery_instructions,
+    customer_note,
+    payment_method
+} = req.body;
+        const selectedPaymentMethod =
+    payment_method || "cash_on_delivery";
 
-            delivery_name,
-
-            delivery_phone,
-
-            delivery_address,
-
-            delivery_instructions,
-
-            customer_note
-
-        } = req.body;
+if (
+    !["cash_on_delivery", "paystack"].includes(
+        selectedPaymentMethod
+    )
+) {
+    return res.status(400).json({
+        success: false,
+        message: "Invalid payment method."
+    });
+}
 
         if (!delivery_name || !delivery_phone || !delivery_address) {
 
