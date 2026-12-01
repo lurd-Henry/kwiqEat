@@ -16,6 +16,8 @@ const orderRoutes = require("./routes/order.routes");
 const restaurantOrderRoutes = require("./routes/restaurant-order.routes");
 const adminRoutes = require("./routes/admin.routes");
 const notificationRoutes = require("./routes/notification.routes");
+const paymentRoutes =
+    require("./routes/payment.routes");
 
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/admin", adminRoutes);
@@ -25,6 +27,7 @@ app.use("/api/orders", orderRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/menu", menuRoutes);
 app.use("/api/restaurants", restaurantRoutes);
+app.use("/api/payments", paymentRoutes);
 // =====================================
 // MIDDLEWARE
 // =====================================
