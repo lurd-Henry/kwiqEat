@@ -230,41 +230,28 @@ if (
 
              VALUES
 
-             ($1, $2, $3, 'order_placed',
+($1, $2, $3, 'order_placed',
 
-              'cash_on_delivery', 'pending',
+ $4, 'pending',
 
-              $4, $5, $6, $7, $8, $9, $10, $11, $12)
-
+ $5, $6, $7, $8, $9, $10, $11, $12, $13)
              RETURNING *`,
 
             [
-
-                orderNumber,
-
-                req.user.id,
-
-                restaurant.restaurant_id,
-
-                subtotal,
-
-                deliveryFee,
-
-                serviceFee,
-
-                total,
-
-                delivery_name,
-
-                delivery_phone,
-
-                delivery_address,
-
-                delivery_instructions || null,
-
-                customer_note || null
-
-            ]
+    orderNumber,
+    req.user.id,
+    restaurant.restaurant_id,
+    selectedPaymentMethod,
+    subtotal,
+    deliveryFee,
+    serviceFee,
+    total,
+    delivery_name,
+    delivery_phone,
+    delivery_address,
+    delivery_instructions || null,
+    customer_note || null
+]
 
         );
 
